@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jessie's Morning Brief — Friday, June 12, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent: #C4B7E8;
+    --accent-warm: #D4C5F9;
+    --accent-soft: #F0EBFC;
+    --text-dark: #1E1B2E;
+    --text-mid: #6B6580;
+    --text-light: #A8A2BC;
+    --border: #E5DFF5;
+    --white: #FDFCFF;
+  }
+
+  body {
+    background: var(--accent-soft);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .email-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--white);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--accent);
+    padding: 44px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: 60px;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(30,27,46,0.5);
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .hero-title em { font-style: italic; font-weight: 400; }
+
+  .hero-date {
+    font-size: 13px;
+    color: rgba(30,27,46,0.55);
+    margin-top: 6px;
+  }
+
+  .hero-icons {
+    position: absolute;
+    top: 32px; right: 36px;
+    font-size: 26px;
+    line-height: 1.7;
+    text-align: right;
+    opacity: 0.8;
+  }
+
+  /* WEATHER STRIP */
+  .weather-strip {
+    background: #2A2440;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .weather-icon-big { font-size: 26px; }
+
+  .weather-text {
+    flex: 1;
+    font-size: 13px;
+    color: #C4B7E8;
+    line-height: 1.55;
+  }
+
+  .weather-text strong { font-weight: 500; font-size: 14px; color: #ffffff; }
+
+  .weather-pill {
+    background: rgba(196,183,232,0.2);
+    border-radius: 30px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #C4B7E8;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    border: 1px solid rgba(196,183,232,0.3);
+  }
+
+  /* QUOTE */
+  .quote-block {
+    padding: 28px 40px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--white);
+  }
+
+  .quote-rule {
+    width: 3px;
+    background: var(--accent);
+    border-radius: 4px;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+
+  .quote-inner { flex: 1; }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--text-dark);
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+
+  .quote-attribution {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* SECTION HEADER */
+  .body-pad { padding: 0 40px; }
+
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 28px 0 14px;
+  }
+
+  .sec-icon { font-size: 17px; }
+
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: -0.01em;
+  }
+
+  .sec-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 4px;
+  }
+
+  /* CALENDAR */
+  .cal-grid { display: flex; flex-direction: column; gap: 3px; }
+
+  .cal-item {
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .cal-tab {
+    width: 64px;
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 6px;
+    flex-shrink: 0;
+  }
+
+  .cal-tab-time { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+  .cal-tab-dur { font-size: 9px; color: rgba(30,27,46,0.5); letter-spacing: 0.06em; margin-top: 2px; }
+
+  .cal-body { padding: 13px 16px; flex: 1; background: var(--white); }
+  .cal-name { font-size: 13.5px; font-weight: 400; color: var(--text-dark); line-height: 1.3; margin-bottom: 3px; }
+  .cal-meta { font-size: 11.5px; color: var(--text-light); }
+  .cal-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+    background: var(--accent-soft);
+    color: #6B50A8;
+    font-weight: 500;
+  }
+  .cal-tag.study { background: #FFF8E6; color: #9A7020; }
+
+  .cal-note {
+    font-size: 11.5px;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* EMAILS */
+  .email-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 10px;
+    background: var(--white);
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .email-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 10px 0 0 10px;
+    background: var(--accent);
+  }
+
+  .email-card.action::before { background: #D4A985; }
+
+  .email-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-light);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .email-badge.action-badge { color: #B07A50; }
+
+  .email-subject {
+    font-family: 'Playfair Display', serif;
+    font-size: 14.5px;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+
+  .email-summary { font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+
+  /* TASKS */
+  .task-list { display: flex; flex-direction: column; gap: 3px; }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .task-item.overdue {
+    background: #FFF8F5;
+    border-color: #F0D5C8;
+  }
+
+  .task-dot-wrap { margin-top: 5px; flex-shrink: 0; }
+
+  .task-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .task-dot.overdue-dot { background: #D4834A; }
+  .task-dot.low { background: #DDD9D4; }
+
+  .task-name { font-size: 13.5px; color: var(--text-dark); line-height: 1.4; margin-bottom: 4px; }
+  .task-context { font-size: 12px; color: var(--text-mid); line-height: 1.55; }
+  .task-tag {
+    font-size: 10.5px;
+    color: var(--text-light);
+    background: #F5F0EC;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-top: 4px;
+    display: inline-block;
+  }
+  .task-tag.overdue-tag {
+    background: #FDECD8;
+    color: #B07A50;
+  }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 24px 40px 0; }
+
+  /* SPOTIFY */
+  .spotify-block {
+    background: #1E1B18;
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .spotify-art {
+    width: 64px; height: 64px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #C4B7E8 0%, #9A7FD4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .spotify-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .spotify-name { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; line-height: 1.25; margin-bottom: 5px; }
+  .spotify-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.55; margin-bottom: 12px; }
+
+  .spotify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1DB954;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 30px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+
+  /* SIGN-OFF */
+  .sign-off {
+    background: var(--accent);
+    margin-top: 32px;
+    padding: 28px 40px;
+  }
+
+  .sign-off-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .sign-off-sub { font-size: 11px; color: rgba(30,27,46,0.45); letter-spacing: 0.06em; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--white);
+    padding: 18px 40px;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--text-light);
+    letter-spacing: 0.07em;
+    border-top: 1px solid var(--border);
+  }
+
+  /* MOBILE */
+  @media (max-width: 480px) {
+    .hero { padding: 30px 22px 26px; }
+    .hero-title { font-size: 28px; }
+    .hero-icons { display: none; }
+    .weather-strip { padding: 14px 22px; flex-wrap: wrap; }
+    .quote-block { padding: 22px 22px; }
+    .body-pad { padding: 0 20px; }
+    .divider { margin: 20px 20px 0; }
+    .spotify-block { flex-direction: column; align-items: flex-start; }
+    .cal-tab { width: 54px; }
+    .sign-off { padding: 24px 22px; }
+    .footer { padding: 16px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="email-wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Morning Brief · Amsterdam · Friday</div>
+    <div class="hero-title">Good morning,<br><em>Jessie.</em></div>
+    <div class="hero-date">June 12, 2026 — close the week like you meant it.</div>
+    <div class="hero-icons">🇫🇷<br>📚<br>🌤</div>
+  </div>
+
+  <!-- WEATHER STRIP -->
+  <div class="weather-strip">
+    <div class="weather-icon-big">🌤</div>
+    <div class="weather-text">
+      <strong>18°C, partly cloudy.</strong> A gentle June morning — mild air, soft light, nothing dramatic. Rain arrives tonight, so today is actually the gift. Step outside while it's still yours.
+    </div>
+    <div class="weather-pill">🌧 Rain tonight</div>
+  </div>
+
+  <!-- INSPIRATIONAL QUOTE -->
+  <div class="quote-block">
+    <div class="quote-rule"></div>
+    <div class="quote-inner">
+      <div class="quote-text">"To have another language is to possess a second soul."</div>
+      <div class="quote-attribution">— Charlemagne</div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="body-pad">
+    <div class="sec-header">
+      <span class="sec-icon">📅</span>
+      <span class="sec-title">Your Day</span>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="cal-grid">
+
+      <div class="cal-item">
+        <div class="cal-tab">
+          <div class="cal-tab-time">13:15</div>
+          <div class="cal-tab-dur">30 min</div>
+        </div>
+        <div class="cal-body">
+          <div class="cal-name">French Lesson 1 with Romana ⭐</div>
+          <div class="cal-meta">iTalki · Trial lesson · Your very first one.</div>
+          <span class="cal-tag">Personal · Learning</span>
+        </div>
+      </div>
+
+      <div class="cal-item">
+        <div class="cal-tab">
+          <div class="cal-tab-time">18:00</div>
+          <div class="cal-tab-dur">2h 45m</div>
+        </div>
+        <div class="cal-body">
+          <div class="cal-name">📚 PMP Study — PMBOK7 Q51–100 + Study Hall</div>
+          <div class="cal-meta">Phase 2 · Question volume · 30-question timed session to close</div>
+          <span class="cal-tag study">Study · PMP Prep</span>
+        </div>
+      </div>
+
+    </div>
+    <p class="cal-note">A free morning and a structured evening — not a bad way to end the week. That gap in the middle is yours.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EMAILS -->
+  <div class="body-pad">
+    <div class="sec-header">
+      <span class="sec-icon">✉️</span>
+      <span class="sec-title">Emails Worth Opening</span>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="email-card">
+      <span class="email-badge">📬 FYI · Soho House Amsterdam</span>
+      <div class="email-subject">You booked yourself up — four events confirmed last night</div>
+      <div class="email-summary">Four event bookings landed simultaneously: <em>The Power of Your Story</em> (media &amp; storytelling, June 24 at 7pm), <em>Preventing Burnout LIFE Chats</em> (June 30), <em>Speed Coaching one-on-ones</em> (July 5, 2–4pm), and <em>The Kindness Reset</em> (July 18, 11am). Also on the waitlist for Pilates with Marit on Monday June 15 — stay close to your inbox this weekend on that one.</div>
+    </div>
+
+    <div class="email-card">
+      <span class="email-badge">📬 FYI · Wealthsimple</span>
+      <div class="email-subject">You earned a dividend</div>
+      <div class="email-summary">Cash proceeds have been deposited into your account. Your money did a small, quiet thing on your behalf. No action needed — just a nice Friday number to know about.</div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TASKS -->
+  <div class="body-pad">
+    <div class="sec-header">
+      <span class="sec-icon">🎯</span>
+      <span class="sec-title">Focus Today</span>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="task-list">
+
+      <div class="task-item overdue">
+        <div class="task-dot-wrap"><div class="task-dot overdue-dot"></div></div>
+        <div>
+          <div class="task-name">Look through IBM Bob Docu</div>
+          <div class="task-context">This one is time-blocked for today specifically — it's already been pushed from June 10, so now's the moment. Review the IBM documentation and pull out what's relevant for Explore. One focused read-through is all it needs.</div>
+          <span class="task-tag overdue-tag">⚑ Overdue · IBM · Time-blocked today</span>
+        </div>
+      </div>
+
+      <div class="task-item overdue">
+        <div class="task-dot-wrap"><div class="task-dot overdue-dot"></div></div>
+        <div>
+          <div class="task-name">Check AI action items from GR meeting</div>
+          <div class="task-context">Two clear deliverables carrying over from Thursday: upload the BPML diagram to the PDD, and settle the document collation question — standard PDD runs 2 docs, Richter PDD runs 4. Friday's the right day to close stragglers so the weekend starts clean.</div>
+          <span class="task-tag overdue-tag">⚑ Overdue · IBM · Target was June 11</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SPOTIFY -->
+  <div class="body-pad" style="padding-top: 0; padding-bottom: 0;">
+    <div class="sec-header">
+      <span class="sec-icon">🎵</span>
+      <span class="sec-title">Start the Morning With</span>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="spotify-block">
+      <div class="spotify-art">🎶</div>
+      <div>
+        <div class="spotify-label">Today's Playlist · Spotify</div>
+        <div class="spotify-name">Mindful Morning Mix</div>
+        <div class="spotify-desc">For the part of the morning where you're still warming into yourself — calm, intentional, and quietly ready. Friday energy without the rush.</div>
+        <a href="https://open.spotify.com/playlist/1jdjoWznq8VpWUyet2XqQp" class="spotify-btn">▶&nbsp; Open in Spotify</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN-OFF -->
+  <div class="sign-off">
+    <div class="sign-off-text">"Your first French lesson is at 13:15. Walk in curious — that's all Romana needs from you today. The rest of it will follow."</div>
+    <div class="sign-off-sub">Generated at 8:30 AM CET · Friday, 12 June 2026</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    JESSIE'S MORNING BRIEF &nbsp;·&nbsp; AMSTERDAM &nbsp;·&nbsp; FRIDAY, JUNE 12, 2026
+  </div>
+
+</div>
+</body>
+</html>
